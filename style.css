@@ -1,0 +1,586 @@
+/* ==========================================================================
+   Variáveis e Reset
+   ========================================================================== */
+:root {
+    --bg-color: #050505;
+    --text-main: #ffffff;
+    --text-muted: #a0a0a0;
+    --primary-color: #00d2ff;
+    --secondary-color: #00ffff;
+    --accent-color: #ff006e;
+    --primary-glow: rgba(0, 210, 255, 0.4);
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.08);
+    --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    line-height: 1.6;
+}
+
+/* ==========================================================================
+   Customização de Scrollbar e Seleção
+   ========================================================================== */
+::selection {
+    background-color: var(--primary-glow);
+    color: #fff;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--bg-color);
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 210, 255, 0.3);
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary-color);
+}
+
+/* ==========================================================================
+   Menu Mobile (Hamburger)
+   ========================================================================== */
+.mobile-btn {
+    display: none;
+    font-size: 1.5rem;
+    color: var(--text-main);
+    background: none;
+    border: none;
+    cursor: pointer;
+    z-index: 101;
+}
+
+@media (max-width: 768px) {
+    .mobile-btn {
+        display: block;
+    }
+
+    .glass-nav nav {
+        position: fixed;
+        top: 0;
+        right: -100%;
+        width: 70%;
+        height: 100vh;
+        background: rgba(5, 5, 5, 0.95);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        transition: right 0.4s ease;
+        border-left: 1px solid var(--glass-border);
+    }
+
+    .glass-nav nav.active {
+        right: 0;
+    }
+
+    .glass-nav nav a {
+        margin: 1.5rem 0;
+        font-size: 1.2rem;
+    }
+}
+
+/* ==========================================================================
+   Efeitos Globais (Fundo, Luz, Partículas)
+   ========================================================================== */
+#particles-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -2;
+    background: linear-gradient(135deg, #0a0a10 0%, #000000 50%, #0a1a20 100%);
+}
+
+#mouse-glow {
+    position: fixed;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(0, 150, 255, 0.2) 0%, transparent 60%);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    mix-blend-mode: screen;
+    z-index: -1;
+    transition: opacity 0.3s ease;
+    box-shadow: 0 0 100px rgba(0, 210, 255, 0.3);
+}
+
+/* ==========================================================================
+   Tipografia e Layout
+   ========================================================================== */
+.section {
+    padding: 100px 10%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    z-index: 10;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin-bottom: 3rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    background: linear-gradient(90deg, #fff, var(--primary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--primary-color), transparent);
+    transition: width 0.6s ease;
+}
+
+.section-title.active::after {
+    width: 100%;
+}
+
+/* ==========================================================================
+   Glassmorphism (Componentes)
+   ========================================================================== */
+.glass-nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 20px 10%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(10, 10, 10, 0.6);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--glass-border);
+    z-index: 100;
+}
+
+.glass-nav .logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+.glass-nav .logo span {
+    color: var(--primary-color);
+}
+
+.glass-nav nav a {
+    color: var(--text-main);
+    text-decoration: none;
+    margin-left: 2rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.glass-nav nav a:hover {
+    color: var(--primary-color);
+}
+
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    padding: 2rem;
+.glass-card:hover {
+    border-color: rgba(0, 210, 255, 0.5);
+    box-shadow: 0 8px 32px 0 rgba(0, 210, 255, 0.25), 0 0 20px rgba(0, 210, 255, 0.15);
+}
+   Botões
+   ========================================================================== */
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.2);
+    transition: left 0.3s ease;
+    z-index: -1;
+}
+
+.btn:hover::before {
+    left: 100%;
+}
+
+.btn.primary {
+    background: var(--primary-color);
+    color: #000;
+    box-shadow: 0 0 15px var(--primary-glow);
+}
+
+.btn.primary:hover {
+    box-shadow: 0 0 30px var(--primary-glow), 0 0 40px rgba(0, 210, 255, 0.3);
+    transform: translateY(-2px) scale(1.05);
+}
+
+.btn.secondary {
+    background: transparent;
+    color: var(--text-main);
+    border: 1px solid var(--primary-color);
+}
+
+.btn.secondary:hover {
+    color: #000;
+    background: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+.btn.outline {
+    border: 1px solid var(--primary-color);
+    color: var(--text-main);
+    background: transparent;
+}
+
+.btn.outline:hover {
+    background: var(--primary-color);
+    color: #000;
+    box-shadow: 0 0 20px var(--primary-glow);
+}
+
+/* ==========================================================================
+   Seções Específicas
+   ========================================================================== */
+.hero-section {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 0 10%;
+    position: relative;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 30% 50%, rgba(0, 210, 255, 0.1) 0%, transparent 60%),
+                radial-gradient(circle at 70% 60%, rgba(255, 0, 110, 0.05) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.hero-content {
+    max-width: 800px;
+    z-index: 10;
+    position: relative;
+}
+
+.subtitle {
+    color: var(--primary-color);
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 1rem;
+}
+
+.title {
+    font-size: 5rem;
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+    background: linear-gradient(90deg, #fff 0%, var(--primary-color) 50%, #fff 100%);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 3s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+    0%, 100% { background-position: 200% center; }
+    50% { background-position: -200% center; }
+}
+
+.role {
+    font-size: 2rem;
+    color: var(--text-muted);
+    font-weight: 400;
+    margin-bottom: 2rem;
+}
+
+.description {
+    font-size: 1.2rem;
+    color: var(--text-muted);
+    margin-bottom: 3rem;
+    max-width: 600px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.skill-card {
+    text-align: center;
+    font-size: 1.2rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 120px;
+}
+
+.project-card, .cert-card {
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.project-card h3, .cert-card h3 {
+    margin-bottom: 0.5rem;
+    color: var(--primary-color);
+}
+
+.contact-links {
+    margin-top: 2rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+footer {
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid var(--glass-border);
+    color: var(--text-muted);
+    font-size: 0.8rem;
+}
+
+/* ==========================================================================
+   Animações e Interações
+   ========================================================================== */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Tratamento para o tilt 3D feito via JS */
+.tilt {
+    will-change: transform;
+}
+.tilt > * {
+    transform: translateZ(30px); /* Cria a sensação de camadas e parallax interno */
+}
+
+/* Responsividade */
+/* ==========================================================================
+   Progress Bar
+   ========================================================================== */
+.progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 3px;
+    background: linear-gradient(90deg, #00d2ff, #00ffff, #00d2ff);
+    width: 0;
+    z-index: 200;
+    box-shadow: 0 0 10px rgba(0, 210, 255, 0.8);
+}
+
+/* ==========================================================================
+   Skill Cards com Ícones
+   ========================================================================== */
+.skill-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+    display: block;
+}
+
+.skill-card {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, rgba(0, 210, 255, 0.1) 0%, rgba(0, 150, 200, 0.05) 100%);
+    transition: all 0.3s ease;
+}
+
+.skill-card:hover {
+    background: linear-gradient(135deg, rgba(0, 210, 255, 0.2) 0%, rgba(0, 150, 200, 0.1) 100%);
+    transform: translateY(-5px);
+}
+
+/* ==========================================================================
+   Enhanced Project Cards
+   ========================================================================== */
+.project-card {
+    background: linear-gradient(135deg, rgba(0, 210, 255, 0.08) 0%, rgba(30, 60, 100, 0.1) 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.project-card::before {
+    content: '';
+    position: absolute;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(0, 210, 255, 0.3) 0%, transparent 100%);
+    transition: top 0.5s ease;
+    z-index: -1;
+}
+
+.project-card:hover::before {
+    top: 0;
+}
+
+.project-card::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+.project-card:hover::after {
+    left: 100%;
+}
+
+.project-card h3 {
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+}
+
+/* ==========================================================================
+   Contact Card
+   ========================================================================== */
+.contact-card {
+    text-align: center;
+    background: linear-gradient(135deg, rgba(0, 210, 255, 0.1) 0%, rgba(0, 100, 150, 0.1) 100%);
+}
+
+.contact-card p {
+    font-size: 1.3rem;
+    margin-bottom: 2rem;
+}
+
+/* ==========================================================================
+   Timeline / Experiência
+   ========================================================================== */
+.timeline {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    position: relative;
+}
+
+.timeline-card {
+    background: linear-gradient(135deg, rgba(0, 210, 255, 0.12) 0%, rgba(255, 0, 110, 0.05) 100%);
+    border-left: 3px solid var(--primary-color);
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.timeline-card:hover {
+    border-left-color: var(--accent-color);
+    box-shadow: 0 8px 32px 0 rgba(0, 210, 255, 0.2);
+}
+
+.timeline-card h3 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+    font-size: 1.3rem;
+}
+
+.timeline-card p {
+    color: var(--text-main);
+    margin-bottom: 1rem;
+    font-size: 1rem;
+}
+
+.timeline-card span {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-style: italic;
+}
+
+/* ==========================================================================
+   Responsividade Melhorada
+   ========================================================================== */
+@media (max-width: 768px) {
+    .title { font-size: 3rem; }
+    .role { font-size: 1.5rem; }
+    .section { padding: 80px 5%; }
+    .section-title { font-size: 2rem; }
+    .grid-container { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+    .hero-buttons { flex-direction: column; }
+    .btn { width: 100%; text-align: center; }
+    .contact-links { flex-direction: column; }
+    .btn { width: 100%; }
+    #mouse-glow { display: none; }
+}
+
+@media (max-width: 480px) {
+    .title { font-size: 2rem; }
+    .role { font-size: 1.2rem; }
+    .section { padding: 60px 3%; }
+    .glass-nav { padding: 15px 3%; }
+}
